@@ -1,0 +1,32 @@
+import { defineConfig, devices } from '@playwright/test';
+
+/**
+ * E2E acceptance tests for the 99 Shop counter POS + public site.
+ * Assumes a dev server is already running on PORT (default 3002) against the
+ * target database. Start it with:
+ *   DATABASE_URL=... npx next dev -p 3002
+ */
+const PORT = process.env.E2E_PORT || 3002;
+const baseURL = process.env.E2E_BASE_URL || `http://localhost:${PORT}`;
+
+export default defineConfig({
+  testDir: './tests/e2e',
+  timeout: 30_000,
+  expect: { timeout: 10_000 },
+  fullyParallel: false,
+  // A single Next dev server compiles routes on demand; serialize to avoid
+  // contention/flakes when many first-hit routes compile at once.
+  workers: 1,
+  retries: 1,
+  reporter: [['list']],
+  use: {
+    baseURL,
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'tablet', use: { ...devices['Desktop Chrome'], viewport: { width: 834, height: 1112 }, isMobile: true, hasTouch: true } },
+    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+  ],
+});

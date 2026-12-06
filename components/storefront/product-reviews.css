@@ -1,0 +1,122 @@
+.product-reviews {
+  --review-border: var(--line, #dedbd4);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--review-border);
+  overflow-wrap: anywhere;
+}
+
+.product-reviews h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.review-summary,
+.review-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.review-stars,
+.review-rating-options label {
+  color: #a15b12;
+}
+
+.review-form {
+  display: grid;
+  gap: .75rem;
+  max-width: 32rem;
+  margin: 1rem 0;
+}
+
+.review-form > label {
+  display: grid;
+  gap: .25rem;
+  font-weight: 600;
+}
+
+.review-form > label input,
+.review-form textarea {
+  display: block;
+  width: 100%;
+  padding: .6rem;
+  border: 1px solid var(--review-border);
+  border-radius: .5rem;
+  background: var(--paper, #fff);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.review-rating-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.review-rating-options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: .35rem;
+  font-size: 1.55rem;
+  cursor: pointer;
+}
+
+.review-rating-options input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.review-rating-options label:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.product-reviews button {
+  justify-self: start;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border: 1px solid var(--review-border);
+  border-radius: .5rem;
+  background: var(--paper, #fff);
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.product-reviews button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.review-list {
+  display: grid;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-list li {
+  padding: .9rem 0;
+  border-top: 1px solid var(--review-border);
+}
+
+.review-list li p {
+  margin: .3rem 0 0;
+  white-space: pre-wrap;
+}
+
+.review-error {
+  color: #a12935;
+}
