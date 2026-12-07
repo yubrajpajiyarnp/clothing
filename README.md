@@ -12,7 +12,9 @@ See [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) for every module.
 | Storefront | `/`, `/shop/<category>`, `/about` | Public catalog, reads live products |
 | Billing | `/admin/billing`, `/cashier/billing` | Scan or search, cart, discounts, split payment, receipt |
 | Products | `/admin/products` | Add by camera scan, USB scanner or by hand; variants and barcodes |
-| Website | `/admin/website` | Edit every word of the storefront: hero, order steps, About, footer, shop identity |
+| Website | `/admin/website` | Pick one of four storefront templates, set brand colours, fonts, logo, banners and homepage sections as a draft, preview on desktop/tablet/phone, then publish; edit the storefront wording |
+| Integration | `/admin/integrations`, `/admin/integrations/transactions` | Payment providers (built-in Dynamic QR; Fonepay and NEPALPAY configuration only, not yet connected), encrypted credentials, routing and fallback, Payment Transactions ([docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)); hardware: QZ Tray printing, cash drawer, scanner test ([docs/HARDWARE.md](docs/HARDWARE.md)) |
+| Notifications | `/admin/notifications`, `/admin/notification-settings` | Live bell for every sale, refund and payment, with optional spoken soundbox announcements in English, Nepali or Hindi ([docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md)) |
 | Back office | `/admin/*` | Inventory, purchasing, customers, expenses, payroll, HRM |
 | Accounting | `/admin/general-ledger` and friends | Double-entry journal; every figure is derived, none stored |
 | Reports | `/admin/reports`, `/admin/retail-analytics` | Sales, finance, inventory, products, staff, returns |
@@ -52,6 +54,8 @@ DATABASE_URL= DB_NAME=shop99-demo-training.db NEXT_DIST_DIR=.next-phase2-demo \
 | Finance and staff | Review cash, online, split and credit sales, a refund, a partially collected receivable, supplier payables, payroll with an advance deduction, funding, savings and bank reconciliation. |
 
 The seed checks inventory and journal reconciliation before reporting success. The demo uses synthetic transactions and test credentials. For a demo on a later date, start a new business day in Registers or generate a new database.
+
+Administrators can configure the optional **Integration → POS Provider Support** widget in the admin portal. Issue reports go to the POS provider’s configured email or WhatsApp contact.
 
 ## Adding a product
 
@@ -100,3 +104,4 @@ restores it instead of leaving a gap.
 `docs/` holds the security notes, deployment guides, SEO guides and the retail
 build records; [`deploy/INSTALL.md`](deploy/INSTALL.md) is the production
 install guide.
+# clothing_new
